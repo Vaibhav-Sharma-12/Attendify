@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}User Management{% endblock %}
+{% block page_title %}User Management{% endblock %}
+{% block content %}
+<div class="flex justify-between align-center mb-4" style="flex-wrap:wrap;gap:10px">
+  <form method="GET" class="flex gap-2 align-center" style="flex-wrap:wrap">
+    <input type="text" name="search" value="{{ search }}" placeholder="Search name or username…" style="width:200px">
+    <select name="role" style="width:130px">
+      <option value="">All Roles</option>
+      <option value="ADMIN"   {% if role_filter=='ADMIN'   %}selected{% endif %}>Admin</option>
+      <option value="FACULTY" {% if role_filter=='FACULTY' %}selected{% endif %}>Faculty</option>
+      <option value="STUDENT" {% if role_filter=='STUDENT' %}selected{% endif %}>Student</option>
+    </select>
+    <select name="status" style="width:130px">
+      <option value="">All Status</option>
+      <option value="active"   {% if status_filter=='active'   %}selected{% endif %}>Active</option>
+      <option value="inactive" {% if status_filter=='inactive' %}selected{% endif %}>Inactive</option>
+    </select>
+    <button type="submit" class="btn btn-ghost">Filter</button>
+    <a href="{{ url_for('admin_users.admin_users') }}" class="btn btn-ghost">Clear</a>
+  </form>
+  <a href="{{ url_for('admin_users.create_user') }}" class="btn btn-primary">+ New User</a>
+</div>
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Username</th><th>Full Name</th><th>Email</th><th>Batch</th><th>Role</th><th>Status</th><th>Created</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+      {% for u in users %}
+      <tr>
+        <td><code class="tag">{{ u.username }}</code></td>
+        <td><strong>{{ u.full_name }}</strong></td>
+        <td class="text-muted">{{ u.email }}</td>
+        <td class="text-muted">{{ u.batch or '—' }}</td>
+        <td><span class="role-badge role-{{ u.role }}" style="font-size:.7rem;padding:3px 9px;border-radius:20px">{{ u.role }}</span></td>
+        <td>
+          {% if u.is_active %}<span class="badge badge-approved">Active</span>
+          {% else %}<span class="badge badge-rejected">Inactive</span>{% endif %}
+        </td>
+        <td class="text-muted">{{ u.created_at[:10] }}</td>
+        <td>
+          <div class="flex gap-2">
+            <a href="{{ url_for('admin_users.edit_user', user_id=u.user_id) }}" class="btn btn-ghost btn-xs">Edit</a>
+            {% if u.user_id != session.user_id %}
+            <form method="POST" action="{{ url_for('admin_users.toggle_user', user_id=u.user_id) }}" style="display:inline">
+              <button type="submit" class="btn btn-xs {% if u.is_active %}btn-danger{% else %}btn-success{% endif %}">
+                {{ 'Deactivate' if u.is_active else 'Activate' }}
+              </button>
+            </form>
+            {% endif %}
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if not users %}
+  <div class="empty"><div class="empty-ico">👥</div><p>No users match the current filters.</p></div>
+  {% endif %}
+</div>
+{% endblock %}

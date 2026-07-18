@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block auth_content %}
+<style>
+body {
+  background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 50%, #dbeafe 100%);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  display: flex; align-items: center; justify-content: center; min-height: 100vh;
+}
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.login-outer {
+  width: 100%; max-width: 440px; padding: 24px;
+  animation: slideInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.login-brand { text-align: center; margin-bottom: 32px; }
+.login-brand .logo-wrap {
+  width: 64px; height: 64px; 
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover)); 
+  border-radius: 20px; color: white;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px; font-size: 2rem;
+  box-shadow: 0 8px 24px rgba(37,99,235,0.4);
+  animation: float 6s ease-in-out infinite;
+}
+.login-brand h1 {
+  font-family: 'Poppins', sans-serif; font-size: 1.8rem; font-weight: 700;
+  color: var(--text-main); letter-spacing: -0.5px;
+}
+.login-brand p { color: var(--text-muted); font-size: 0.85rem; margin-top: 6px; font-weight: 500; }
+.login-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 24px; padding: 40px;
+  box-shadow: 0 12px 48px rgba(31, 38, 135, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.login-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 56px rgba(31, 38, 135, 0.12);
+}
+.login-card h2 { font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+.login-card .subtitle { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 28px; }
+.login-btn {
+  width: 100%; padding: 12px; font-size: 0.95rem; justify-content: center; margin-top: 12px;
+}
+.footer-note {
+  text-align: center; margin-top: 24px;
+  color: var(--text-muted); font-size: 0.75rem; line-height: 1.6; font-weight: 500;
+}
+</style>
+<div class="login-outer">
+  <div class="login-brand">
+    <div class="logo-wrap">📋</div>
+    <h1>Attendify</h1>
+    <p>Secure Attendance Tracking System &nbsp;•&nbsp; Version 1.1</p>
+  </div>
+  <div class="login-card">
+    <h2>Sign in to your account</h2>
+    <div class="subtitle">Enter your credentials to continue</div>
+    <div class="alerts">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}
+      <div class="alert alert-{{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+    </div>
+    <form method="POST">
+      <div class="form-group">
+        <label>Username <span class="req">*</span></label>
+        <input type="text" name="username" placeholder="Enter your username" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label>Password <span class="req">*</span></label>
+        <input type="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary login-btn" style="margin-top:8px">
+        Sign In →
+      </button>
+    </form>
+  </div>
+  <div class="footer-note">
+    B.Tech Software Engineering Lab &nbsp;•&nbsp; Team Attendify<br>
+    Section CSE-A, Semester IV &nbsp;•&nbsp; Academic Year 2025–26
+  </div>
+</div>
+{% endblock %}
